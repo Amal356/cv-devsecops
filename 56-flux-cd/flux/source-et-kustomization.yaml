@@ -1,0 +1,31 @@
+# Activité 10, partie 54 (étape 272) : ce que Flux doit surveiller et appliquer.
+# Dépôt public : aucun jeton. Flux TIRE les changements (pull), rien n'est poussé vers le cluster.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: cv-devsecops
+  namespace: flux-system
+spec:
+  url: https://github.com/Amal356/cv-devsecops
+  ref:
+    branch: main
+  interval: 1m
+  ignore: |
+    # on ne télécharge que le dossier de l'application (le dépôt complet fait ~30 Mo)
+    /*
+    !/56-flux-cd/app/
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: portfolio
+  namespace: flux-system
+spec:
+  sourceRef:
+    kind: GitRepository
+    name: cv-devsecops
+  path: ./56-flux-cd/app
+  interval: 1m       # réconciliation : Git -> cluster, et correction de la dérive
+  prune: true        # ce qui disparaît de Git disparaît du cluster
+  wait: true         # « Ready » seulement quand le Deployment est disponible
+  timeout: 2m

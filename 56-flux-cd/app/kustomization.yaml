@@ -1,0 +1,19 @@
+# Activité 10, partie 54 (étape 272) : « version simple du Portfolio » déployée par Flux.
+# Le CV One Page (activité 1) servi par Nginx ; le site est généré en ConfigMap depuis site/.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: portfolio-flux
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+configMapGenerator:
+  - name: portfolio-site
+    files:
+      - site/index.html
+      - site/style.css
+      - site/script.js
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: devsecops-portfolio
+      app.kubernetes.io/managed-by: flux
