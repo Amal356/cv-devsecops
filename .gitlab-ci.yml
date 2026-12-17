@@ -1,0 +1,97 @@
+# Activité 10, partie 53 (étape 269) : une partie du pipeline Jenkins reproduite avec GitLab CI/CD.
+# Copie du dépôt sur gitlab.com/amalyousef356/cv-devsecops, jobs exécutés par NOTRE runner (VM, executor docker).
+#   test -> security (gitleaks | semgrep | npm audit) -> build -> scan (trivy) -> publish (registre GitLab, main seulement)
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages: [test, security, build, scan, publish]
+
+variables:
+  IMAGE: "$CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA"
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+default:
+  tags: [lab]            # seuls les runners portant le tag « lab » (le nôtre) prennent ces jobs
+  interruptible: true
+
+# ---------- 1. Tests (étape 61 du pipeline Jenkins) ----------
+test-api:
+  stage: test
+  image: node:22-alpine
+  cache:
+    key:
+      files: [api/package-lock.json]
+    paths: [.npm/]
+  script:
+    - cd api
+    - npm ci --no-audit --no-fund
+    - npm test
+
+# ---------- 2. Sécurité (étapes 64 à 66), en parallèle ----------
+secrets-gitleaks:
+  stage: security
+  needs: []
+  image: { name: zricethezav/gitleaks:latest, entrypoint: [""] }
+  script:
+    - gitleaks detect --no-git --source . --config .gitleaks.toml --redact --exit-code 1
+      --report-format json --report-path gitleaks.json
+  artifacts:
+    when: always
+    paths: [gitleaks.json]
+    expire_in: 1 week
+
+sast-semgrep:
+  stage: security
+  needs: []
+  image: semgrep/semgrep:latest
+  script:
+    # L'image définit SEMGREP_IN_DOCKER (prévue pour « docker run -v $PWD:/src ») : dans un job GitLab,
+    # le code est déjà dans $CI_PROJECT_DIR, on retire donc ce mode sinon semgrep exige /src.
+    - unset SEMGREP_IN_DOCKER
+    - semgrep scan --config p/javascript --config p/dockerfile --config p/owasp-top-ten
+      --exclude node_modules --exclude .next --exclude "*.test.js"
+      --severity ERROR --error --metrics off --json-output=semgrep.json
+  artifacts:
+    when: always
+    paths: [semgrep.json]
+    expire_in: 1 week
+
+deps-npm-audit:
+  stage: security
+  needs: []
+  image: node:22-alpine
+  script:
+    - cd api && npm audit --omit=dev --audit-level=critical
+
+# ---------- 3. Build de l'image de l'API (étapes 62-63 : tag = SHA du commit) ----------
+build-api:
+  stage: build
+  needs: [test-api, secrets-gitleaks, sast-semgrep, deps-npm-audit]
+  image: docker:29-cli
+  script:
+    - docker build --build-arg APP_VERSION=$CI_COMMIT_SHORT_SHA -t "$IMAGE" api
+    - docker image ls "$CI_REGISTRY_IMAGE/api"
+
+# ---------- 4. Scan de l'image (étape 68) : échec si CVE critique corrigeable ----------
+scan-trivy:
+  stage: scan
+  needs: [build-api]
+  image: { name: aquasec/trivy:latest, entrypoint: [""] }
+  script:
+    - trivy image --scanners vuln --severity HIGH,CRITICAL --format table "$IMAGE"
+    - trivy image --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 --quiet "$IMAGE"
+
+# ---------- 5. Publication dans le registre de conteneurs GitLab (branche par défaut uniquement) ----------
+publish-api:
+  stage: publish
+  needs: [scan-trivy]
+  image: docker:29-cli
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    # CI_JOB_TOKEN : jeton éphémère fourni par GitLab pour la durée du job (aucun secret stocké)
+    - echo "$CI_JOB_TOKEN" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker push "$IMAGE"
