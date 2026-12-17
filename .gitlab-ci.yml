@@ -48,6 +48,9 @@ sast-semgrep:
   needs: []
   image: semgrep/semgrep:latest
   script:
+    # L'image définit SEMGREP_IN_DOCKER (prévue pour « docker run -v $PWD:/src ») : dans un job GitLab,
+    # le code est déjà dans $CI_PROJECT_DIR, on retire donc ce mode sinon semgrep exige /src.
+    - unset SEMGREP_IN_DOCKER
     - semgrep scan --config p/javascript --config p/dockerfile --config p/owasp-top-ten
       --exclude node_modules --exclude .next --exclude "*.test.js"
       --severity ERROR --error --metrics off --json-output=semgrep.json
