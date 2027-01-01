@@ -1,0 +1,90 @@
+Switched to a new branch 'feat/flux-cd'
+Verifying SHA256 checksum of /tmp/k3d-binary-dBQ1iX/k3d-linux-amd64...
+Checksum verified OK (06d8f25bc3a971c4eb29e0ff08429b180402db0f4dec838c9eac427e296800a0)
+Preparing to install k3d into /usr/local/bin
+k3d installed into /usr/local/bin/k3d
+Run 'k3d --help' to see what you can do with it.
+k3d version v5.9.0
+flux: v2.9.6
+INFO[0000] Prep: Network
+INFO[0000] Created network 'k3d-flux-test'
+INFO[0000] Created image volume k3d-flux-test-images
+INFO[0000] Starting new tools node...
+INFO[0001] Creating node 'k3d-flux-test-server-0'
+INFO[0001] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.9.0'
+INFO[0002] Pulling image 'docker.io/rancher/k3s:v1.35.5-k3s1'
+INFO[0007] Starting node 'k3d-flux-test-tools'
+INFO[0021] Creating LoadBalancer 'k3d-flux-test-serverlb'
+INFO[0022] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.9.0'
+INFO[0034] Using the k3d-tools node to gather environment information
+INFO[0034] HostIP: using network gateway 172.21.0.1 address
+INFO[0034] Starting cluster 'flux-test'
+INFO[0034] Starting servers...
+INFO[0034] Starting node 'k3d-flux-test-server-0'
+INFO[0040] All agents already running.
+INFO[0040] Starting helpers...
+INFO[0040] Starting node 'k3d-flux-test-serverlb'
+INFO[0047] Injecting records for hostAliases (incl. host.k3d.internal) and for 2 network members into CoreDNS configmap...
+INFO[0049] Cluster 'flux-test' created successfully!
+INFO[0049] You can now use it like this:
+export KUBECONFIG=$(k3d kubeconfig write flux-test)
+kubectl cluster-info
+NAME                     STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION     CONTAINER-RUNTIME
+k3d-flux-test-server-0   Ready    control-plane   9s    v1.35.5+k3s1   172.21.0.2    <none>        K3s v1.35.5+k3s1   7.0.0-43-generic   containerd://2.2.3-k3s1
+► checking prerequisites
+✗ flux 2.9.6 <2.10.2 (new CLI version is available, please upgrade)
+✔ Kubernetes 1.35.5+k3s1 >=1.33.0-0
+✔ prerequisites checks passed
+✚ generating manifests
+✔ manifests build completed
+► installing components in flux-system namespace
+CustomResourceDefinition/buckets.source.toolkit.fluxcd.io created
+CustomResourceDefinition/externalartifacts.source.toolkit.fluxcd.io created
+CustomResourceDefinition/gitrepositories.source.toolkit.fluxcd.io created
+CustomResourceDefinition/helmcharts.source.toolkit.fluxcd.io created
+CustomResourceDefinition/helmrepositories.source.toolkit.fluxcd.io created
+CustomResourceDefinition/kustomizations.kustomize.toolkit.fluxcd.io created
+CustomResourceDefinition/ocirepositories.source.toolkit.fluxcd.io created
+Namespace/flux-system created
+ClusterRole/crd-controller-flux-system created
+ClusterRole/flux-edit-flux-system created
+ClusterRole/flux-view-flux-system created
+ClusterRoleBinding/cluster-reconciler-flux-system created
+ClusterRoleBinding/crd-controller-flux-system created
+ResourceQuota/flux-system/critical-pods-flux-system created
+ServiceAccount/flux-system/kustomize-controller created
+ServiceAccount/flux-system/source-controller created
+Service/flux-system/source-controller created
+Deployment/flux-system/kustomize-controller created
+Deployment/flux-system/source-controller created
+NetworkPolicy/flux-system/allow-egress created
+NetworkPolicy/flux-system/allow-scraping created
+NetworkPolicy/flux-system/allow-webhooks created
+◎ verifying installation
+✔ kustomize-controller: deployment ready
+✔ source-controller: deployment ready
+✔ install finished
+► checking prerequisites
+✗ flux 2.9.6 <2.10.2 (new CLI version is available, please upgrade)
+✔ Kubernetes 1.35.5+k3s1 >=1.33.0-0
+► checking version in cluster
+✔ distribution: flux-v2.9.6
+✔ bootstrapped: false
+► checking controllers
+✔ kustomize-controller: deployment ready
+► ghcr.io/fluxcd/kustomize-controller:v1.9.6
+✔ source-controller: deployment ready
+► ghcr.io/fluxcd/source-controller:v1.9.6
+► checking crds
+✔ buckets.source.toolkit.fluxcd.io/v1
+✔ externalartifacts.source.toolkit.fluxcd.io/v1
+✔ gitrepositories.source.toolkit.fluxcd.io/v1
+✔ helmcharts.source.toolkit.fluxcd.io/v1
+✔ helmrepositories.source.toolkit.fluxcd.io/v1
+✔ kustomizations.kustomize.toolkit.fluxcd.io/v1
+✔ ocirepositories.source.toolkit.fluxcd.io/v1
+✔ all checks passed
+NAME                                    READY   STATUS    RESTARTS   AGE
+kustomize-controller-5cbd55fc45-lhc9h   1/1     Running   0          56s
+source-controller-96584dff-gplm6        1/1     Running   0          56s
+amal@ubuntu-server-26:~/cv-devsecops$
