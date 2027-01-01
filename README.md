@@ -87,6 +87,7 @@ Dépôt GitHub : https://github.com/Amal356/cv-devsecops
 - [Étapes 264 à 268 – CI/CD sécurisée : jeton OIDC éphémère au lieu d'un secret statique, runners GitHub Actions éphémères dans K3s (ARC) à moindre privilège](54-cicd-securisee/README.md)
 - [Étapes 269 et 270 – GitLab CI/CD : pipeline reproduit (tests, Gitleaks, Semgrep, npm audit, build, Trivy, registre) sur un runner auto-hébergé, comparaison Jenkins / GitHub Actions / GitLab CI](55-gitlab-ci/README.md)
 - [Étapes 271 à 273 – Flux CD : cluster de test k3d, Portfolio déployé par Flux (dérive, suspend/resume, changement par Git), comparaison Argo CD / Flux](56-flux-cd/README.md)
+- [Étapes 274 à 277 – Multi-cluster : second cluster k3d, Portfolio sur 2 clusters avec Argo CD (Applications puis ApplicationSet) et avec Karmada (PropagationPolicy, OverridePolicy), comparaison ApplicationSet / Karmada](57-multi-cluster/README.md)
 
 ## Architecture finale
 
