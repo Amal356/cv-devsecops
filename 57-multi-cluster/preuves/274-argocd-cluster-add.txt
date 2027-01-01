@@ -1,0 +1,18 @@
+amal@ubuntu-server-26:~/cv-devsecops$ KUBECONFIG=~/.kube/config:~/.kube/cluster-2.yaml kubectl config view --flatten > ~/.kube/multi.yaml
+chmod 600 ~/.kube/multi.yaml
+export KUBECONFIG=~/.kube/multi.yaml
+kubectl config use-context default
+kubectl config set-context default --namespace=argocd
+argocd cluster add k3d-cluster-2 --name cluster-2 --label portfolio=oui --core --yes
+argocd cluster list --core
+unset KUBECONFIG
+Switched to context "default".
+Context "default" modified.
+{"level":"info","msg":"ServiceAccount \"argocd-manager\" created in namespace \"kube-system\"","time":"2027-01-01T11:31:59Z"}
+{"level":"info","msg":"ClusterRole \"argocd-manager-role\" created","time":"2027-01-01T11:31:59Z"}
+{"level":"info","msg":"ClusterRoleBinding \"argocd-manager-role-binding\" created","time":"2027-01-01T11:31:59Z"}
+{"level":"info","msg":"Created bearer token secret \"argocd-manager-long-lived-token\" for ServiceAccount \"argocd-manager\"","time":"2027-01-01T11:31:59Z"}
+Cluster 'https://10.0.2.15:6550' added
+SERVER                          NAME        VERSION   STATUS      MESSAGE  PROJECT
+https://10.0.2.15:6550          cluster-2   v1.35.5   Successful
+https://kubernetes.default.svc  in-cluster  v1.34.12  Successful
