@@ -1,0 +1,15 @@
+# OÙ déployer : les 3 ressources vont sur les 2 clusters membres, 1 replica chacun (Duplicated).
+apiVersion: policy.karmada.io/v1alpha1
+kind: PropagationPolicy
+metadata:
+  name: portfolio
+spec:
+  resourceSelectors:
+    - { apiVersion: apps/v1, kind: Deployment, name: portfolio }
+    - { apiVersion: v1, kind: Service, name: portfolio }
+    - { apiVersion: v1, kind: ConfigMap, name: portfolio-site }
+  placement:
+    clusterAffinity:
+      clusterNames: [k3s-principal, cluster-2]
+    replicaScheduling:
+      replicaSchedulingType: Duplicated

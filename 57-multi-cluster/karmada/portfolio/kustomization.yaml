@@ -1,0 +1,26 @@
+# Étape 277 : le MÊME Portfolio, appliqué cette fois sur l'API de Karmada (pas sur un cluster).
+# Karmada le propage aux membres (PropagationPolicy) et l'adapte par cluster (OverridePolicy).
+#   kubectl --kubeconfig ~/.karmada/karmada-apiserver.config apply -k 57-multi-cluster/karmada/portfolio
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: portfolio-karmada
+resources:
+  - deployment.yaml
+  - namespace.yaml
+  - service.yaml
+  - propagation-policy.yaml
+  - override-policy.yaml
+generatorOptions:
+  disableNameSuffixHash: true   # nom fixe : la PropagationPolicy le sélectionne par son nom
+configMapGenerator:
+  - name: portfolio-site
+    files:
+      - site/index.html
+      - site/style.css
+      - site/script.js
+    literals:
+      - "cluster.txt=remplacé par OverridePolicy"
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: devsecops-portfolio
+      app.kubernetes.io/managed-by: karmada

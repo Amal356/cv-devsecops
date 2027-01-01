@@ -1,0 +1,38 @@
+# COMMENT adapter par cluster (équivalent des overlays Kustomize de l'étape 275, mais côté plan de contrôle).
+# Une OverridePolicy par TYPE de ressource : un chemin JSON absent (ex. /data/cluster.txt dans un Service)
+# fait échouer toute la propagation (« doc is missing path »), vécu au premier essai.
+apiVersion: policy.karmada.io/v1alpha1
+kind: OverridePolicy
+metadata:
+  name: portfolio
+spec:
+  resourceSelectors:
+    - { apiVersion: v1, kind: ConfigMap, name: portfolio-site }
+  overrideRules:
+    - targetCluster: { clusterNames: [k3s-principal] }
+      overriders:
+        plaintext:
+          - path: /data/cluster.txt
+            operator: replace
+            value: "Portfolio servi par : K3s principal, via Karmada\n"
+    - targetCluster: { clusterNames: [cluster-2] }
+      overriders:
+        plaintext:
+          - path: /data/cluster.txt
+            operator: replace
+            value: "Portfolio servi par : cluster-2, via Karmada\n"
+---
+apiVersion: policy.karmada.io/v1alpha1
+kind: OverridePolicy
+metadata:
+  name: portfolio-nodeport
+spec:
+  resourceSelectors:
+    - { apiVersion: v1, kind: Service, name: portfolio }
+  overrideRules:
+    - targetCluster: { clusterNames: [cluster-2] }
+      overriders:
+        plaintext:
+          - path: /spec/ports/0/nodePort
+            operator: replace
+            value: 30082   # 30080 est déjà pris sur cluster-2 par l'Application Argo CD

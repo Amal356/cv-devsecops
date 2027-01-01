@@ -1,0 +1,146 @@
+[INFO]  Downloading metadata https://api.github.com/repos/karmada-io/karmada/releases/latest
+[INFO]  Using 1.20.0 as release
+[INFO]  Downloading hash https://github.com/karmada-io/karmada/releases/download/v1.20.0/karmadactl-linux-amd64.tgz.sha256
+[INFO]  Downloading binary https://github.com/karmada-io/karmada/releases/download/v1.20.0/karmadactl-linux-amd64.tgz
+[INFO]  Verifying binary download
+[INFO]  Installing karmadactl to /usr/local/bin/karmadactl
+karmadactl version: version.Info{GitVersion:"v1.20.0", GitCommit:"63676b20f03be5695e8654b79a394a09ff5e6cd8", GitShortCommit:"63676b2", GitTreeState:"clean", BuildDate:"2026-12-31T07:15:22Z", GoVersion:"go1.26.12", Compiler:"gc", Platform:"linux/amd64"}
+I0101 12:05:24.213906  453478 deploy.go:355] kubeconfig file: /home/amal/.kube/cluster-2.yaml, kubernetes: https://10.0.2.15:6550
+I0101 12:05:24.343324  453478 deploy.go:375] karmada apiserver ip: [172.21.0.2]
+I0101 12:05:24.850371  453478 cert.go:254] Generate ca certificate success.
+I0101 12:05:25.151461  453478 cert.go:254] Generate karmada certificate success.
+I0101 12:05:25.507479  453478 cert.go:254] Generate apiserver certificate success.
+I0101 12:05:25.713757  453478 cert.go:254] Generate front-proxy-ca certificate success.
+I0101 12:05:25.749138  453478 cert.go:254] Generate front-proxy-client certificate success.
+I0101 12:05:25.858738  453478 cert.go:254] Generate etcd-ca certificate success.
+I0101 12:05:26.326953  453478 cert.go:254] Generate etcd-server certificate success.
+I0101 12:05:26.577031  453478 cert.go:254] Generate etcd-client certificate success.
+I0101 12:05:26.577373  453478 deploy.go:513] download crds file:https://github.com/karmada-io/karmada/releases/download/v1.20.0/crds.tar.gz
+Downloading...[ 18.65% ]Downloading...[ 37.30% ]Downloading...[ 48.60% ]Downloading...[ 61.14% ]Downloading...[ 74.61% ]Downloading...[ 100.00% ]
+Download complete.
+I0101 12:05:27.517658  453478 deploy.go:769] Create karmada kubeconfig success.
+I0101 12:05:27.524585  453478 idempotency.go:272] Namespace karmada-system has been created or updated.
+I0101 12:05:28.126289  453478 idempotency.go:296] Service karmada-system/etcd has been created or updated.
+I0101 12:05:28.126320  453478 deploy.go:599] Create etcd StatefulSets
+I0101 12:05:50.150325  453478 deploy.go:608] Create karmada ApiServer Deployment
+I0101 12:05:50.162704  453478 idempotency.go:296] Service karmada-system/karmada-apiserver has been created or updated.
+I0101 12:06:38.176487  453478 deploy.go:620] Create karmada aggregated apiserver Deployment
+I0101 12:06:38.187804  453478 idempotency.go:296] Service karmada-system/karmada-aggregated-apiserver has been created or updated.
+I0101 12:06:57.537697  453478 idempotency.go:272] Namespace karmada-system has been created or updated.
+I0101 12:06:58.344451  453478 deploy.go:85] Initialize karmada bases crd resource `/home/amal/.karmada/crds/bases`
+I0101 12:06:58.699064  453478 deploy.go:220] Attempting to create CRD
+I0101 12:06:59.855129  453478 deploy.go:230] Create CRD workloadrebalancers.apps.karmada.io successfully.
+I0101 12:06:59.871870  453478 deploy.go:220] Attempting to create CRD
+I0101 12:06:59.953244  453478 deploy.go:230] Create CRD cronfederatedhpas.autoscaling.karmada.io successfully.
+I0101 12:06:59.964424  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.004144  453478 deploy.go:230] Create CRD federatedhpas.autoscaling.karmada.io successfully.
+I0101 12:07:00.006212  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.021500  453478 deploy.go:230] Create CRD resourceinterpretercustomizations.config.karmada.io successfully.
+I0101 12:07:00.023877  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.057188  453478 deploy.go:230] Create CRD resourceinterpreterwebhookconfigurations.config.karmada.io successfully.
+I0101 12:07:00.059929  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.089310  453478 deploy.go:230] Create CRD serviceexports.multicluster.x-k8s.io successfully.
+I0101 12:07:00.092601  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.116332  453478 deploy.go:230] Create CRD serviceimports.multicluster.x-k8s.io successfully.
+I0101 12:07:00.122748  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.139644  453478 deploy.go:230] Create CRD multiclusteringresses.networking.karmada.io successfully.
+I0101 12:07:00.151198  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.203560  453478 deploy.go:230] Create CRD multiclusterservices.networking.karmada.io successfully.
+I0101 12:07:00.211270  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.245461  453478 deploy.go:230] Create CRD clusteroverridepolicies.policy.karmada.io successfully.
+I0101 12:07:00.253257  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.271861  453478 deploy.go:230] Create CRD clusterpropagationpolicies.policy.karmada.io successfully.
+I0101 12:07:00.273712  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.288241  453478 deploy.go:230] Create CRD clustertaintpolicies.policy.karmada.io successfully.
+I0101 12:07:00.292605  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.342709  453478 deploy.go:230] Create CRD federatedresourcequotas.policy.karmada.io successfully.
+I0101 12:07:00.349345  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.640574  453478 deploy.go:230] Create CRD overridepolicies.policy.karmada.io successfully.
+I0101 12:07:00.654245  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.913243  453478 deploy.go:230] Create CRD propagationpolicies.policy.karmada.io successfully.
+I0101 12:07:00.914922  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:00.929421  453478 deploy.go:230] Create CRD remedies.remedy.karmada.io successfully.
+I0101 12:07:00.944068  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:01.093103  453478 deploy.go:230] Create CRD clusterresourcebindings.work.karmada.io successfully.
+I0101 12:07:01.103213  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:01.310513  453478 deploy.go:230] Create CRD resourcebindings.work.karmada.io successfully.
+I0101 12:07:01.312619  453478 deploy.go:220] Attempting to create CRD
+I0101 12:07:01.485512  453478 deploy.go:230] Create CRD works.work.karmada.io successfully.
+I0101 12:07:01.485624  453478 deploy.go:96] Initialize karmada patches crd resource `/home/amal/.karmada/crds/patches`
+I0101 12:07:01.910629  453478 deploy.go:108] Create MutatingWebhookConfiguration mutating-config.
+I0101 12:07:01.935639  453478 webhook_configuration.go:418] MutatingWebhookConfiguration mutating-config has been created or updated successfully.
+I0101 12:07:01.935672  453478 deploy.go:113] Create ValidatingWebhookConfiguration validating-config.
+I0101 12:07:01.952321  453478 webhook_configuration.go:389] ValidatingWebhookConfiguration validating-config has been created or updated successfully.
+I0101 12:07:01.952351  453478 deploy.go:119] Create Service 'karmada-aggregated-apiserver' and APIService 'v1alpha1.cluster.karmada.io'.
+I0101 12:07:01.961901  453478 idempotency.go:296] Service karmada-system/karmada-aggregated-apiserver has been created or updated.
+I0101 12:07:02.019887  453478 check.go:42] Waiting for APIService(v1alpha1.cluster.karmada.io) condition(Available), will try
+I0101 12:07:03.109228  453478 tlsbootstrap.go:49] [bootstrap-token] configured RBAC rules to allow Karmada Agent Bootstrap tokens to post CSRs in order for agent to get long term certificate credentials
+I0101 12:07:03.114645  453478 tlsbootstrap.go:63] [bootstrap-token] configured RBAC rules to allow the agentcsrapproving controller automatically approve CSRs from a Karmada Agent Bootstrap Token
+I0101 12:07:03.228589  453478 tlsbootstrap.go:88] [bootstrap-token] configured RBAC rules to allow certificate rotation for all agent client certificates in the member cluster
+I0101 12:07:03.626611  453478 deploy.go:634] Create karmada kube controller manager Deployment
+I0101 12:07:03.634336  453478 idempotency.go:296] Service karmada-system/kube-controller-manager has been created or updated.
+I0101 12:07:13.647870  453478 deploy.go:646] Create karmada scheduler Deployment
+I0101 12:07:28.656534  453478 deploy.go:654] Create karmada controller manager Deployment
+I0101 12:07:43.665863  453478 deploy.go:662] Create karmada webhook Deployment
+I0101 12:07:43.672535  453478 idempotency.go:296] Service karmada-system/karmada-webhook has been created or updated.
+
+------------------------------------------------------------------------------------------------------
+ █████   ████   █████████   ███████████   ██████   ██████   █████████   ██████████     █████████
+░░███   ███░   ███░░░░░███ ░░███░░░░░███ ░░██████ ██████   ███░░░░░███ ░░███░░░░███   ███░░░░░███
+ ░███  ███    ░███    ░███  ░███    ░███  ░███░█████░███  ░███    ░███  ░███   ░░███ ░███    ░███
+ ░███████     ░███████████  ░██████████   ░███░░███ ░███  ░███████████  ░███    ░███ ░███████████
+ ░███░░███    ░███░░░░░███  ░███░░░░░███  ░███ ░░░  ░███  ░███░░░░░███  ░███    ░███ ░███░░░░░███
+ ░███ ░░███   ░███    ░███  ░███    ░███  ░███      ░███  ░███    ░███  ░███    ███  ░███    ░███
+ █████ ░░████ █████   █████ █████   █████ █████     █████ █████   █████ ██████████   █████   █████
+░░░░░   ░░░░ ░░░░░   ░░░░░ ░░░░░   ░░░░░ ░░░░░     ░░░░░ ░░░░░   ░░░░░ ░░░░░░░░░░   ░░░░░   ░░░░░
+------------------------------------------------------------------------------------------------------
+Karmada is installed successfully.
+
+Register Kubernetes cluster to Karmada control plane.
+
+Register cluster with 'Push' mode
+
+Step 1: Use "karmadactl join" command to register the cluster to Karmada control plane. --cluster-kubeconfig is kubeconfig of the member cluster.
+(In karmada)~# MEMBER_CLUSTER_NAME=$(cat ~/.kube/config  | grep current-context | sed 's/: /\n/g'| sed '1d'| tr -d "\"'")
+(In karmada)~# karmadactl --kubeconfig /home/amal/.karmada/karmada-apiserver.config  join ${MEMBER_CLUSTER_NAME} --cluster-kubeconfig=$HOME/.kube/config
+
+Step 2: Show members of karmada
+(In karmada)~# kubectl --kubeconfig /home/amal/.karmada/karmada-apiserver.config get clusters
+
+
+Register cluster with 'Pull' mode
+
+Step 1: Create bootstrap token and generate the 'karmadactl register' command which will be used later.
+~# karmadactl token create --print-register-command --kubeconfig=/home/amal/.karmada/karmada-apiserver.config
+This command will generate a registration command similar to:
+
+karmadactl register 172.18.0.5:5443 --token <jeton-exemple-masqué> --discovery-token-ca-cert-hash sha256:<empreinte-masquée>
+
+Step 2: Use the output from Step 1 to register the cluster to the Karmada control plane. 
+You need to specify the target member cluster by flag '--kubeconfig'
+~# karmadactl register 172.18.0.5:5443 --token <jeton-exemple-masqué> --discovery-token-ca-cert-hash sha256:<empreinte-masquée> --kubeconfig=<path-to-member-cluster-kubeconfig>
+
+Step 3: Show members of Karmada.
+~# karmadactl --kubeconfig=/home/amal/.karmada/karmada-apiserver.config get clusters
+
+The karmadactl register command has several optional parameters for setting the properties of the member cluster. For more details, run:
+
+~# karmadactl register --help
+
+cluster(k3s-principal) is joined successfully
+cluster(cluster-2) is joined successfully
+--- vérification
+NAME                                           READY   STATUS    RESTARTS   AGE
+etcd-0                                         1/1     Running   0          2m42s
+karmada-aggregated-apiserver-dcd747b55-z5scx   1/1     Running   0          92s
+karmada-apiserver-768df88b68-h7xpw             1/1     Running   0          2m20s
+karmada-controller-manager-7cd6cffcbf-cn4sd    1/1     Running   0          42s
+karmada-scheduler-7b59c7db6d-c76q9             1/1     Running   0          57s
+karmada-webhook-6dccb778-sjh4j                 1/1     Running   0          27s
+kube-controller-manager-55b8fb79b8-h2d84       1/1     Running   0          67s
+NAME            VERSION         MODE   READY     AGE
+cluster-2                       Push   Unknown   0s
+k3s-principal   v1.34.12+k3s1   Push   True      4s
+               total        used        free      shared  buff/cache   available
+Mem:           9,2Gi       5,7Gi       171Mi        43Mi       3,7Gi       3,5Gi
+Swap:          2,0Gi       260Mi       1,7Gi
