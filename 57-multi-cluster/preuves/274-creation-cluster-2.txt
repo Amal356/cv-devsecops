@@ -1,0 +1,36 @@
+bash 57-multi-cluster/creer-cluster-2.sh 2>&1 | tee 57-multi-cluster/274-creation-cluster-2.txt
+INFO[0000] Deleting cluster 'flux-test'
+INFO[0001] Deleting cluster network 'k3d-flux-test'
+INFO[0001] Deleting 1 attached volumes...
+INFO[0001] Removing cluster details from default kubeconfig...
+INFO[0001] Removing standalone kubeconfig file (if there is one)...
+INFO[0001] Successfully deleted cluster flux-test!
+INFO[0000] Prep: Network
+INFO[0000] Created network 'k3d-cluster-2'
+INFO[0000] Created image volume k3d-cluster-2-images
+INFO[0000] Starting new tools node...
+INFO[0000] Starting node 'k3d-cluster-2-tools'
+INFO[0001] Creating node 'k3d-cluster-2-server-0'
+INFO[0001] Creating LoadBalancer 'k3d-cluster-2-serverlb'
+INFO[0001] Using the k3d-tools node to gather environment information
+INFO[0001] HostIP: using network gateway 172.21.0.1 address
+INFO[0001] Starting cluster 'cluster-2'
+INFO[0001] Starting servers...
+INFO[0001] Starting node 'k3d-cluster-2-server-0'
+INFO[0007] All agents already running.
+INFO[0007] Starting helpers...
+INFO[0007] Starting node 'k3d-cluster-2-serverlb'
+INFO[0014] Injecting records for hostAliases (incl. host.k3d.internal) and for 2 network members into CoreDNS configmap...
+INFO[0016] Cluster 'cluster-2' created successfully!
+INFO[0016] You can now use it like this:
+export KUBECONFIG=$(k3d kubeconfig write cluster-2)
+kubectl cluster-info
+--- vérification
+    server: https://10.0.2.15:6550
+NAME                     STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION     CONTAINER-RUNTIME
+k3d-cluster-2-server-0   Ready    control-plane   9s    v1.35.5+k3s1   172.21.0.2    <none>        K3s v1.35.5+k3s1   7.0.0-43-generic   containerd://2.2.3-k3s1
+NAME        SERVERS   AGENTS   LOADBALANCER
+cluster-2   1/1       0/0      true
+               total        used        free      shared  buff/cache   available
+Mem:           9,2Gi       5,3Gi       515Mi        40Mi       3,8Gi       3,9Gi
+Swap:          2,0Gi       389Mi       1,6Gi

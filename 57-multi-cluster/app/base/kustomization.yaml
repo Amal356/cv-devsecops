@@ -1,0 +1,19 @@
+# Activité 10, partie 55 : base commune du Portfolio déployé sur PLUSIEURS clusters.
+# Chaque cluster a son overlay (overlays/<nom du cluster dans Argo CD>) : page /cluster.txt, NodePort.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: portfolio-multi
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+configMapGenerator:
+  - name: portfolio-site
+    files:
+      - site/index.html
+      - site/style.css
+      - site/script.js
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: devsecops-portfolio
+      app.kubernetes.io/component: multi-cluster
