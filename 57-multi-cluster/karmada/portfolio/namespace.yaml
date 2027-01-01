@@ -1,0 +1,7 @@
+# Karmada propage automatiquement les namespaces vers tous les clusters membres.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: portfolio-karmada
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
