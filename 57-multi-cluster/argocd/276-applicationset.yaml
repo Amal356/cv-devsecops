@@ -1,0 +1,29 @@
+# Étape 276 : UN SEUL objet génère une Application par cluster connu d'Argo CD.
+# Générateur « clusters » sans sélecteur = tous les clusters (in-cluster + cluster-2).
+# Ajouter un 3e cluster avec « argocd cluster add » + un overlay du même nom suffit : aucune Application à écrire.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: portfolio-multi-cluster
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - clusters: {}
+  template:
+    metadata:
+      name: 'multi-{{ .name }}'
+      labels:
+        portfolio/cluster: '{{ .name }}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/Amal356/cv-devsecops.git
+        targetRevision: main
+        path: '57-multi-cluster/app/overlays/{{ .name }}'
+      destination:
+        server: '{{ .server }}'
+        namespace: portfolio-multi
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }

@@ -1,0 +1,19 @@
+# Overlay du cluster « in-cluster » : même application, seule l'identité du cluster et le NodePort changent.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+configMapGenerator:
+  - name: portfolio-site
+    behavior: merge
+    files:
+      - cluster.txt
+labels:
+  - pairs:
+      portfolio/cluster: in-cluster
+patches:
+  - target: { kind: Service, name: portfolio }
+    patch: |-
+      - op: replace
+        path: /spec/ports/0/nodePort
+        value: 30090
